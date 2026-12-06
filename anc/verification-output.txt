@@ -1,0 +1,7 @@
+$ python3 anc/verify.py
+[PASS] 1. Non-polar 1D ray-ratio normalization integral verified.
+[PASS] 2. Exact rational Gaussian conflation vs BLUE completion of the square verified.
+[PASS] 3. Exact BLUE expansion derivatives and ODE factorization verified.
+[PASS] 4. Exact rational moments and O(eps^2) variance-matching counterexample verified.
+[PASS] 5. Quartic KL divergence coefficient (0.03968975) verified against direct convolution.
+ALL CHECKS PASSED.
