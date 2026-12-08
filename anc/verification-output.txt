@@ -1,7 +1,7 @@
 $ python3 anc/verify.py
-[PASS] 1. Non-polar 1D ray-ratio normalization integral verified.
-[PASS] 2. Exact rational Gaussian conflation vs BLUE completion of the square verified.
-[PASS] 3. Exact BLUE expansion derivatives and ODE factorization verified.
-[PASS] 4. Exact rational moments and O(eps^2) variance-matching counterexample verified.
-[PASS] 5. Quartic KL divergence coefficient (0.03968975) verified against direct convolution.
+[PASS] 1. Unreduced 2D Gaussian integral vs. 1D ray-ratio rational integral verified.
+[PASS] 2. Symbolic completion-of-square identity verified identically in Q[z, y, a, b].
+[PASS] 3. Symbolic Q[x,y][[eps]]/(eps^3) expansion and (d/dx + x)^2 factorization verified.
+[PASS] 4. Exact Q[u, eps^2] z_eps identity (43 terms) and certified M = 22.033596 < 23 verified.
+[PASS] 5. Certified I_KL(f_ce) = 0.039689747877 (grid shift 2.8e-17, tail < 3.7e-37) and O(eps^2) convergence (1.26e-07 at eps=5e-4) verified.
 ALL CHECKS PASSED.

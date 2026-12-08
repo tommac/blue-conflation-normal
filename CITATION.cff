@@ -1,14 +1,14 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite the paper."
 title: "Equivalence of best linear unbiased consolidation and Hill's conflation characterizes the normal distribution"
-version: "1.0.0"
+version: "2.0.0"
 repository-code: "https://github.com/tommac/blue-conflation-normal"
 license: CC-BY-4.0
 authors:
   - family-names: "Maciejewski"
     given-names: "Tom"
     orcid: "https://orcid.org/0009-0004-5702-5302"
-doi: "10.5281/zenodo.24908207"
+doi: "10.5281/zenodo.24959703"
 keywords:
   - "normal distribution"
   - "characterization theorem"
@@ -25,4 +25,4 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0004-5702-5302"
   year: 2026
   notes: "Preprint"
-  doi: "10.5281/zenodo.24908207"
+  doi: "10.5281/zenodo.24959703"
