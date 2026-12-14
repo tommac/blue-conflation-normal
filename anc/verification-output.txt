@@ -1,7 +1,7 @@
 $ python3 anc/verify.py
-[PASS] 1. Unreduced 2D Gaussian integral vs. 1D ray-ratio rational integral verified.
+[PASS] 1. Separable 1D-product Gaussian quadrature vs. 1D rational ray integral verified.
 [PASS] 2. Symbolic completion-of-square identity verified identically in Q[z, y, a, b].
 [PASS] 3. Symbolic Q[x,y][[eps]]/(eps^3) expansion and (d/dx + x)^2 factorization verified.
-[PASS] 4. Exact Q[u, eps^2] z_eps identity (43 terms) and certified M = 22.033596 < 23 verified.
-[PASS] 5. Certified I_KL(f_ce) = 0.039689747877 (grid shift 2.8e-17, tail < 3.7e-37) and O(eps^2) convergence (1.26e-07 at eps=5e-4) verified.
+[PASS] 4. Exact Q[u, eps^2] z_eps table (43 terms, 5 rows) and M_exact = 22.033596 < 23 verified.
+[PASS] 5. Dual-grid I_KL(f_ce) = 0.039689747877 (grid shift 2.8e-17, tail 3.70e-37 < 3.8e-37); scaled KL = (0.0396396041, 0.0396877396, 0.0396896224), residuals = (5.01e-05, 2.01e-06, 1.26e-07), ratios = (24.97, 16.00).
 ALL CHECKS PASSED.

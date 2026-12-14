@@ -28,7 +28,7 @@
 \begin{document}
 
 \begin{abstract}
-Let $X_1 \sim P_{\mu,\sigma_1}$ and $X_2 \sim P_{\mu,\sigma_2}$ be independent unbiased measurements of $\mu \in \mathbb{R}$ from a location-scale family $f_{\mu,\sigma}(x) = \sigma^{-1} f((x-\mu)/\sigma)$ with standardized baseline density $f$. Statistical theory provides two canonical consolidations of $(X_1, X_2)$: the Gauss--Markov best linear unbiased estimator $\hat{X}_{\mathrm{BLUE}}(\sigma_1,\sigma_2) = (\sigma_1^{-2} X_1 + \sigma_2^{-2} X_2)/(\sigma_1^{-2} + \sigma_2^{-2})$ and Hill's conflation $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$, whose density is proportional to $f_{\mu,\sigma_1}(x) f_{\mu,\sigma_2}(x)$. Hill (2011) observed that when $f$ is standard normal, both consolidations yield $\mathcal{N}(\mu, \sigma_1^2 \sigma_2^2 / (\sigma_1^2 + \sigma_2^2))$. We prove the converse under minimal point regularity: assuming only $f \in C^0(\mathbb{R}) \cap L^\infty(\mathbb{R})$ is non-negative with mean $0$, variance $1$, $f(0) > 0$, and a second-order Peano expansion at $x = 0$, coincidence of the two consolidated laws---or $o((\sigma/\tau_k)^2)$ expectation agreement on $C_c^\infty(\mathbb{R})$---along one sequence $\sigma_2 = \tau_k \to +\infty$ at fixed $\sigma_1 = \sigma$ forces $f'(0) = 0$, $f \in C^\infty(\mathbb{R})$, and $f_{\mu,\sigma}(x) = (2\pi)^{-1/2}\sigma^{-1} \exp(-(x-\mu)^2 / (2\sigma^2))$. For positive $f \in C^2(\mathbb{R}) \cap L^\infty(\mathbb{R})$, we derive the $O(\epsilon)$ origin-slope and $O(\epsilon^2)$ weak defect expansion and, under $x^8$-integrability and uniform relative-discrepancy bounds, an $O(\epsilon^4)$ Kullback--Leibler law. Finally, a positive $C^\infty$ non-Gaussian density matches consolidated means and $O(\epsilon^2)$ variances while unconditionally satisfying the quartic Kullback--Leibler hypotheses.
+Let $X_1 \sim P_{\mu,\sigma_1}$ and $X_2 \sim P_{\mu,\sigma_2}$ be independent unbiased measurements of $\mu \in \mathbb{R}$ from a location-scale family $f_{\mu,\sigma}(x) = \sigma^{-1} f((x-\mu)/\sigma)$ with standardized baseline density $f$. Two canonical consolidations of $(X_1, X_2)$ are the Gauss--Markov best linear unbiased estimator $\hat{X}_{\mathrm{BLUE}}(\sigma_1,\sigma_2) = (\sigma_1^{-2} X_1 + \sigma_2^{-2} X_2)/(\sigma_1^{-2} + \sigma_2^{-2})$ and Hill's conflation $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$, whose density is proportional to $f_{\mu,\sigma_1}(x) f_{\mu,\sigma_2}(x)$ when integrable. Hill (2011) observed that for standard normal $f$, both yield $\mathcal{N}(\mu, \sigma_1^2 \sigma_2^2 / (\sigma_1^2 + \sigma_2^2))$ for all $\sigma_1, \sigma_2 > 0$. We prove the converse across all scale pairs---or along one sequence with vanishing scale ratio $\sigma/\tau_k \to 0$---assuming $f \in C^0(\mathbb{R}) \cap L^\infty(\mathbb{R})$ is non-negative with mean $0$, variance $1$, $f(0) > 0$, and a second-order Peano expansion at $x = 0$: coincidence of the consolidated laws (or $o((\sigma/\tau_k)^2)$ expectation agreement on $C_c^\infty(\mathbb{R})$) along $\sigma_2 = \tau_k \to +\infty$ at fixed $\sigma_1 = \sigma$ forces $f'(0) = 0$, $f \in C^\infty(\mathbb{R})$, and $f_{\mu,\sigma}(x) = (2\pi)^{-1/2}\sigma^{-1} \exp(-(x-\mu)^2 / (2\sigma^2))$. For positive $f \in C^2(\mathbb{R}) \cap L^\infty(\mathbb{R})$, we derive the $O(\epsilon)$ origin-slope and $O(\epsilon^2)$ weak defect expansion, prove pointwise convergence $\epsilon^{-2}(p_\epsilon - q_\epsilon) \to \Delta_2[f]$ when $f'(0) = 0$, and under $x^8$-integrability and $|(p_\epsilon - q_\epsilon)/q_\epsilon| \le M\epsilon^2(1 + x^4)$ establish an $O(\epsilon^4)$ Kullback--Leibler law. Finally, a positive $C^\infty$ non-Gaussian density matches consolidated means and variances through $1 - \epsilon^2 + o(\epsilon^2)$ while unconditionally satisfying the quartic Kullback--Leibler hypotheses.
 \end{abstract}
 
 \maketitle
@@ -55,36 +55,41 @@ Across mathematical statistics and metrology, there are two distinct canonical p
        = \frac{\sigma_2^2 X_1 + \sigma_1^2 X_2}{\sigma_1^2 + \sigma_2^2},
   \end{equation}
   which minimizes variance among all unbiased linear combinations $w_1 X_1 + w_2 X_2$ ($w_1 + w_2 = 1$), achieving consolidated variance $\sigma_*^2 := \sigma_1^2 \sigma_2^2 / (\sigma_1^2 + \sigma_2^2)$.
-  \item \emph{Multiplicative density consolidation (Hill's conflation)}: Introduced and axiomatized by Hill~\cite{Hill2011} and Hill and Miller~\cite{HillMiller2011}, the \emph{conflation} $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ is the probability law with normalized product density
+  \item \emph{Multiplicative density consolidation (Hill's conflation)}: Introduced and axiomatized mathematically by Hill~\cite{Hill2011} (with applied multi-laboratory motivation and weighted extensions in Hill and Miller~\cite{HillMiller2011}), the \emph{conflation} $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ is the probability law with normalized product density
   \begin{equation}\label{eq:conf-def}
     f_{\&}(x; \mu, \sigma_1, \sigma_2)
       := \frac{f_{\mu,\sigma_1}(x) f_{\mu,\sigma_2}(x)}{Z(\sigma_1, \sigma_2)}, \qquad
     Z(\sigma_1, \sigma_2) := \int_{-\infty}^\infty f_{\mu,\sigma_1}(u) f_{\mu,\sigma_2}(u)\,du,
   \end{equation}
-  whenever $Z(\sigma_1, \sigma_2) > 0$. Equivalently, when $f$ is continuous, $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ is the $\delta \to 0^+$ weak limit of the elementary conditional distribution of $X_1$ (or of any convex combination $(1-w)X_1 + w X_2$) given approximate coincidence $\{|X_1 - X_2| \le \delta\}$ (Hill~\cite[Section~4]{Hill2011}), and coincides with the flat-prior Bayesian posterior density when $f(-z) = f(z)$; Hill~\cite{Hill2011} proved that conflation uniquely minimizes the maximum loss of Shannon self-information and achieves minimax likelihood-ratio consolidation.
+  whenever $0 < Z(\sigma_1, \sigma_2) < \infty$ (note that $Z(\sigma_1, \sigma_2) \le \sigma_1^{-1}\|f\|_\infty < \infty$ automatically whenever $f \in L^1(\mathbb{R}) \cap L^\infty(\mathbb{R})$). Hill~\cite{Hill2011} proved that conflation minimizes the maximum loss of Shannon self-information and achieves minimax likelihood-ratio consolidation. Moreover, when $f \in C^0(\mathbb{R}) \cap L^\infty(\mathbb{R})$ and $0 < Z(\sigma_1, \sigma_2) < \infty$, local averaging $(2\delta)^{-1}\int_{-\delta}^\delta f_{\mu,\sigma_2}(x - v)\,dv \to f_{\mu,\sigma_2}(x)$ bounded by $\sigma_2^{-1}\|f\|_\infty$ and Dominated Convergence show that $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ is the $\delta \to 0^+$ weak limit of the elementary conditional law of $X_1$ (or of $(1-w)X_1 + w X_2$, $w \in [0, 1]$) given approximate coincidence $\{|X_1 - X_2| \le \delta\}$ (cf.~\cite[Section~4]{Hill2011}). From a Bayesian perspective, if $f(-z) = f(z)$ and $(x_1, x_2) \in \mathbb{R}^2$ are fixed observed readings of an unknown location parameter $\vartheta \in \mathbb{R}$ under a flat Lebesgue prior on $\vartheta$, the posterior density proportional to $f_{\vartheta,\sigma_1}(x_1) f_{\vartheta,\sigma_2}(x_2) = f_{x_1,\sigma_1}(\vartheta) f_{x_2,\sigma_2}(\vartheta)$ is $\&(P_{x_1,\sigma_1}, P_{x_2,\sigma_2})$ whenever $0 < \int_{\mathbb{R}} f_{x_1,\sigma_1}(u)f_{x_2,\sigma_2}(u)\,du < \infty$ (which coincides with the sampling conflation $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ at coincident readings $x_1 = x_2 = \mu$).
 \end{enumerate}
 
 In Section~6 of~\cite{Hill2011} (and Section~III of~\cite{HillMiller2011}), Hill observed a striking compatibility property of the Gaussian family: if $P_{\mu,\sigma_j} = \mathcal{N}(\mu, \sigma_j^2)$, then the conflation $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ is again normal with variance $\sigma_*^2 = (\sigma_1^{-2} + \sigma_2^{-2})^{-1}$, and hence coincides in distribution with the linear estimator $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$.
 
-Whether exact distributional equivalence between inverse-variance linear consolidation and multiplicative conflation uniquely characterizes the normal law appears not to have been addressed previously. Notice why classical location-estimator characterizations do not answer this question at sample size $n = 2$. In Gauss's 1809 maximum likelihood theorem~\cite{Gauss1809}, made rigorous by Teicher~\cite{Teicher1961} and Ferguson~\cite{Ferguson1962} (see also Kagan, Linnik, and Rao~\cite[Chapter 7]{KLR1973}), requiring the sample mean $(x_1 + x_2)/2$ to maximize the joint likelihood $f(x_1 - \theta) f(x_2 - \theta)$ holds for \emph{every} symmetric strictly log-concave density $f$, failing to force normality until $n \ge 3$. Likewise, Pitman optimality of $(X_1 + X_2)/2$ as a minimum mean-square error equivariant location estimator holds for \emph{every} symmetric finite-variance density at $n = 2$ (see~\cite[Chapter 7]{KLR1973}).
+To the best of our knowledge---based on a survey of the normal-characterization monographs of Kagan, Linnik, and Rao~\cite{KLR1973} and Bryc~\cite{Bryc1995} as well as Hill's conflation papers~\cite{Hill2011,HillMiller2011}---whether distributional equivalence between inverse-variance linear consolidation and multiplicative conflation characterizes the normal law has not been established previously. Notice why classical $n = 2$ point-estimator characterizations do not answer this question. In Gauss's 1809 maximum-likelihood derivation~\cite{Gauss1809}, made rigorous for lower-semicontinuous translation families on $\mathbb{R}$ by Teicher~\cite[Theorem~1, pp.~1215--1217]{Teicher1961}, characterizing normality by maximum likelihood of the sample mean requires sample size $n \ge 3$: at $n = 2$ with equal scales, if $f(z) = e^{-\phi(z)}$ is any even strictly log-concave density ($\phi$ even and strictly convex), Jensen's inequality gives $\phi(x_1 - \theta) + \phi(x_2 - \theta) \ge 2\phi\bigl(\frac{x_1 - x_2}{2}\bigr)$ with unique equality at $\theta = \frac{x_1 + x_2}{2}$. Likewise, at $n = 2$, $(X_1 + X_2)/2$ is the minimum mean-square-error location-equivariant (Pitman) estimator for \emph{every} even finite-variance density $f$: at $\mu = 0$, $(X_1, X_2) \stackrel{d}{=} (-X_2, -X_1)$ implies that $M := \frac{1}{2}(X_1 + X_2)$ and $-M$ have the same conditional law given $D := X_1 - X_2$, whence $\mathbb{E}[M \mid D] = 0$ almost surely.
 
-In this paper we prove that at sample size $n = 2$, equating the \emph{consolidated probability law} of $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$ with the conflation $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ not only characterizes the normal distribution, but does so under remarkably weak hypotheses:
+In this paper we prove that at sample size $n = 2$, equating the \emph{consolidated probability law} of $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$ with the conflation $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ characterizes the normal distribution under explicit single-point smoothness hypotheses:
 \begin{itemize}
-  \item $f$ is not assumed differentiable or even strictly positive away from $x = 0$ (compactly supported densities such as the Epanechnikov kernel or smoothed boxcars are admitted in the candidate class);
-  \item equality of the two consolidated distributions is not needed for all pairs $(\sigma_1, \sigma_2)$, nor even for equal scales $\sigma_1 = \sigma_2$, but merely along a \emph{single sequence of diverging secondary noise scales} $\sigma_2 = \tau_k \to +\infty$ at one fixed primary scale $\sigma_1 = \sigma$.
+  \item $f \in C^0(\mathbb{R}) \cap L^\infty(\mathbb{R})$ is not assumed differentiable or strictly positive away from $x = 0$ (compactly supported densities such as the Epanechnikov kernel or smoothed boxcars are admitted in the candidate class);
+  \item equality of the two consolidated distributions is not required at all scale pairs $(\sigma_1, \sigma_2)$ (nor do we consider an isolated single pair of fixed scales), but holds as soon as the two laws agree---even weakly to $o((\sigma/\tau_k)^2)$ against $C_c^\infty(\mathbb{R})$ test functions---along \emph{one sequence of diverging secondary noise scales} $\sigma_2 = \tau_k \to +\infty$ at fixed primary scale $\sigma_1 = \sigma$.
 \end{itemize}
-Physically, consolidating one laboratory of fixed precision $\sigma^{-2}$ with a sequence of increasingly noisy independent auxiliary sensors ($\tau_k \to +\infty$) produces the same perturbation under linear BLUE weighting and multiplicative conflation if and only if the underlying noise law is Gaussian.
+Physically, consolidating one laboratory of fixed precision $\sigma^{-2}$ with a sequence of increasingly noisy independent auxiliary sensors ($\tau_k \to +\infty$) produces the same second-order perturbation under linear BLUE weighting and multiplicative conflation if and only if the underlying noise law is Gaussian.
 
 \subsection*{Relation to classical Gaussian characterizations and non-circularity}
-The literature on Gaussian characterizations---surveyed in the monographs of Kagan, Linnik, and Rao~\cite{KLR1973} and Bryc~\cite{Bryc1995}---organizes around rotational invariance of independent coordinates, independence of linear forms (Kac~\cite{Kac1939}, Darmois--Skitovich), identical distribution of normalized sums (P\'olya), independence or constant regression of quadratic statistics on the sample mean (Geary, Laha--Lukacs), Stein's covariance operator~\cite{Stein1972}, and entropy/Fisher-information extremality (Stam~\cite{Stam1959}).
+The literature on Gaussian characterizations---surveyed in Kagan, Linnik, and Rao~\cite{KLR1973} and Bryc~\cite{Bryc1995}---organizes around rotational invariance of independent coordinates, independence of linear forms (Kac~\cite{Kac1939}, and the unequal-weight Darmois--Skitovich theorem~\cite[Chapter~3]{KLR1973}), identical distribution of normalized sums (P\'olya), independence or constant regression of quadratic statistics on the sample mean (Geary, Laha--Lukacs), Stein's covariance operator~\cite{Stein1972}, and entropy/Fisher-information extremality (Stam~\cite{Stam1959}).
 
-Among these, the closest structural comparison is with conditional-law and linear-form characterizations. For \emph{any} continuous baseline density $f$ with $Z(\sigma_1, \sigma_2) > 0$, changing variables $(u, v) = (\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2), X_1 - X_2)$ has unit Jacobian because the weights sum to $1$, so the joint density of $(\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2), X_1 - X_2)$ along the zero-difference slice $v = 0$ is proportional to $f_{\mu,\sigma_1}(u) f_{\mu,\sigma_2}(u)$. Thus $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ is always the $v = 0$ conditional slice of $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$ given $X_1 - X_2 = 0$, and BLUE--conflation equivalence $P_{\mathrm{BLUE}}(\mu; \sigma_1, \sigma_2) = \&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ asks when the \emph{unconditional} convolution law of $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$ coincides with that single $v = 0$ conditional slice. By the Kac--Bernstein and Darmois--Skitovich theorems~\cite{Kac1939,KLR1973}, full independence between $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$ and $X_1 - X_2$---which equates the unconditional law of $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$ with its conditional law across \emph{every} slice $X_1 - X_2 = v \in \mathbb{R}$ simultaneously---characterizes the normal distribution. Theorem~\ref{thm:main} shows that equating the unconditional law with the \emph{single} coincidence slice $v = 0$ along one high-noise sequence $\sigma_2 = \tau_k \to +\infty$ already suffices under point Peano regularity at the origin.
+Among these, the closest structural comparison is with conditional-law and linear-form characterizations. For any $f \in C^0(\mathbb{R}) \cap L^\infty(\mathbb{R})$ with $0 < Z(\sigma_1, \sigma_2) < \infty$, changing variables $(u, v) = (\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2), X_1 - X_2)$ has unit Jacobian because the weights sum to $1$, so $(U, V) := (\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2), X_1 - X_2)$ admits the continuous joint density
+\[
+  g_{U,V}(u, v) = f_{\mu,\sigma_1}\!\left(u + \frac{\sigma_1^2}{\sigma_1^2 + \sigma_2^2} v\right)
+                  f_{\mu,\sigma_2}\!\left(u - \frac{\sigma_2^2}{\sigma_1^2 + \sigma_2^2} v\right).
+\]
+While general regular conditional distributions given $V = v$ are determined only for Lebesgue-almost-every $v$, evaluating this continuous joint density at $v = 0$ defines a canonical continuous-density conditional slice $g_{U,V}(u, 0) / \int_{\mathbb{R}} g_{U,V}(w, 0)\,dw = f_{\&}(u; \mu, \sigma_1, \sigma_2)$, coinciding with the $\delta \to 0^+$ shrinking-window limit above. Thus BLUE--conflation equivalence $P_{\mathrm{BLUE}}(\mu; \sigma_1, \sigma_2) = \&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ asks when the \emph{unconditional} convolution law of $U$ coincides with its canonical $v = 0$ coincidence slice. By the Kac--Bernstein~\cite{Kac1939} and Darmois--Skitovich~\cite[Chapter~3]{KLR1973} theorems, full independence between $U$ and $V$---which equates the unconditional law of $U$ with its conditional law across almost every slice $V = v \in \mathbb{R}$ simultaneously at a fixed scale pair---characterizes the normal distribution. Theorem~\ref{thm:main} shows instead that equating the unconditional law with the \emph{single} canonical coincidence slice $v = 0$ along one high-noise sequence $\sigma_2 = \tau_k \to +\infty$ already suffices under bounded continuity and a second-order Peano expansion at the origin.
 
 To ensure complete non-circularity, no external characterization theorem (such as Cram\'er's theorem, Marcinkiewicz's theorem, Stein's characterization, or Schwartz distribution regularity) is invoked anywhere in our proofs. Global $C^\infty$ smoothness and strict positivity of $f$ are bootstrapped directly from $C^0(\mathbb{R})$ via an elementary integration-by-parts argument, the differential equation $f''(x) + 2 x f'(x) + (x^2 + 1)f(x) = 0$ is solved explicitly by two integrating factors, and the normalization constant $(\sigma\sqrt{2\pi})^{-1}$ is derived purely by one-dimensional rational integration without polar coordinates.
 
 \section{Main results}
 
-Throughout, $\pi$ is defined analytically in one dimension by $\pi := \int_{-\infty}^\infty (1 + t^2)^{-1}\,dt = 2\lim_{R\to\infty}\arctan R$. Given a non-negative Borel probability density $f$ satisfying~\eqref{eq:std}, let $P_{\mu,\sigma}$ ($\mu \in \mathbb{R}$, $\sigma > 0$) denote the Borel probability measure on $\mathbb{R}$ with density $f_{\mu,\sigma}(x) = \sigma^{-1} f((x-\mu)/\sigma)$, let $P_{\mathrm{BLUE}}(\mu; \sigma_1, \sigma_2)$ denote the law of $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$ in~\eqref{eq:blue-def} for independent $X_1 \sim P_{\mu,\sigma_1}$ and $X_2 \sim P_{\mu,\sigma_2}$, and let $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ denote the Borel probability measure with density~\eqref{eq:conf-def} whenever $Z(\sigma_1, \sigma_2) > 0$.
+Throughout, $\pi$ is defined analytically in one dimension by $\pi := \int_{-\infty}^\infty (1 + t^2)^{-1}\,dt = 2\lim_{R\to\infty}\arctan R$. Given a non-negative Borel probability density $f$ satisfying~\eqref{eq:std}, let $P_{\mu,\sigma}$ ($\mu \in \mathbb{R}$, $\sigma > 0$) denote the Borel probability measure on $\mathbb{R}$ with density $f_{\mu,\sigma}(x) = \sigma^{-1} f((x-\mu)/\sigma)$, let $P_{\mathrm{BLUE}}(\mu; \sigma_1, \sigma_2)$ denote the law of $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$ in~\eqref{eq:blue-def} for independent $X_1 \sim P_{\mu,\sigma_1}$ and $X_2 \sim P_{\mu,\sigma_2}$, and let $\&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ denote the Borel probability measure with density~\eqref{eq:conf-def} whenever $0 < Z(\sigma_1, \sigma_2) < \infty$.
 
 Recall that a function $f : \mathbb{R} \to \mathbb{R}$ is \emph{twice differentiable at $x = 0$} (in the classical Peano sense) if $f'(0) := \lim_{v \to 0} (f(v) - f(0))/v$ exists and there exists a real number $f''(0)$ such that
 \begin{equation}\label{eq:peano}
@@ -95,12 +100,12 @@ Notice that~\eqref{eq:peano} does not require $f'$ to exist at all outside a nei
 \begin{theorem}[Characterization of the normal law via BLUE--conflation equivalence]\label{thm:main}
 Let $f \in C^0(\mathbb{R}) \cap L^\infty(\mathbb{R})$ be a non-negative probability density on $\mathbb{R}$ satisfying the standardization~\eqref{eq:std}. Assume that $f(0) > 0$ and that $f$ is twice differentiable at the single point $x = 0$ in the sense of~\eqref{eq:peano}. Fix any $\mu \in \mathbb{R}$ and any primary scale $\sigma > 0$. The following four statements are equivalent:
 \begin{enumerate}
-  \item $P_{\mathrm{BLUE}}(\mu; \sigma_1, \sigma_2) = \&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ for all scales $\sigma_1, \sigma_2 > 0$.
-  \item There exists a sequence of auxiliary scales $\tau_k \to +\infty$ such that $Z(\sigma, \tau_k) > 0$ and
+  \item $P_{\mathrm{BLUE}}(\mu; \sigma_1, \sigma_2) = \&(P_{\mu,\sigma_1}, P_{\mu,\sigma_2})$ for all scales $\sigma_1, \sigma_2 > 0$ (with $0 < Z(\sigma_1, \sigma_2) < \infty$).
+  \item There exists a sequence of auxiliary scales $\tau_k \to +\infty$ such that $0 < Z(\sigma, \tau_k) < \infty$ and
   \[
     P_{\mathrm{BLUE}}(\mu; \sigma, \tau_k) = \&(P_{\mu,\sigma}, P_{\mu,\tau_k}) \qquad \text{for every } k \ge 1.
   \]
-  \item There exists a sequence of auxiliary scales $\tau_k \to +\infty$ with $Z(\sigma, \tau_k) > 0$ such that for every test function $\psi \in C_c^\infty(\mathbb{R})$,
+  \item There exists a sequence of auxiliary scales $\tau_k \to +\infty$ with $0 < Z(\sigma, \tau_k) < \infty$ such that for every test function $\psi \in C_c^\infty(\mathbb{R})$,
   \[
     \int_{-\infty}^\infty \psi(x)\,dP_{\mathrm{BLUE}}(\mu; \sigma, \tau_k)(x)
       - \int_{-\infty}^\infty \psi(x)\,d\&(P_{\mu,\sigma}, P_{\mu,\tau_k})(x)
@@ -115,7 +120,7 @@ Let $f \in C^0(\mathbb{R}) \cap L^\infty(\mathbb{R})$ be a non-negative probabil
 
 The proof of Theorem~\ref{thm:main} reveals the exact analytical mechanism behind the characterization: in the high-noise limit $\epsilon := \sigma_1 / \sigma_2 \to 0^+$, linear BLUE consolidation evolves $f$ at order $O(\epsilon^2)$ by an infinitesimal Ornstein--Uhlenbeck step $\frac{1}{2} f'' + (x f)'$ driven by the unit variance of the secondary observation, whereas multiplicative conflation first tilts $f$ at order $O(\epsilon)$ by the origin slope $f'(0)/f(0)$ and then at order $O(\epsilon^2)$ by the local curvature $-\kappa = f''(0)/f(0)$ of the secondary likelihood at the origin. Vanishing of the $O(\epsilon)$ tilt forces $f'(0) = 0$, after which equating the $O(\epsilon^2)$ perturbations produces a differential defect operator that vanishes exclusively on the standard Gaussian.
 
-\begin{theorem}[High-noise weak expansion and conditional quartic Kullback--Leibler law]\label{thm:defect}
+\begin{theorem}[High-noise weak/pointwise expansion and quartic Kullback--Leibler law]\label{thm:defect}
 Let $f \in C^2(\mathbb{R}) \cap L^\infty(\mathbb{R})$ be a strictly positive standardized probability density satisfying~\eqref{eq:std}, and set $\kappa := -f''(0)/f(0)$. For $\epsilon \in (0, 1/2)$, let $p_\epsilon$ and $q_\epsilon$ denote the probability densities of $P_{\mathrm{BLUE}}(0; 1, 1/\epsilon)$ and $\&(P_{0,1}, P_{0,1/\epsilon})$, respectively.
 \begin{enumerate}
   \item For every test function $\psi \in C_c^2(\mathbb{R})$, as $\epsilon \to 0^+$,
@@ -129,7 +134,11 @@ Let $f \in C^2(\mathbb{R}) \cap L^\infty(\mathbb{R})$ be a strictly positive sta
     \Delta_2[f](x) := \frac{1}{2}\Bigl(f''(x) + 2 x f'(x) + \bigl(2 + \kappa(x^2 - 1)\bigr) f(x)\Bigr).
   \end{equation}
   In particular, the weak discrepancy is $O(\epsilon)$ whenever $f'(0) \neq 0$, and becomes $O(\epsilon^2)$ once $f'(0) = 0$.
-  \item Suppose $f'(0) = 0$, $\int_{-\infty}^\infty x^8 f(x)\,dx < \infty$, the pointwise remainder $R_\epsilon(x) := \epsilon^{-2}(p_\epsilon(x) - q_\epsilon(x)) - \Delta_2[f](x)$ satisfies $\lim_{\epsilon \to 0^+} R_\epsilon(x) = 0$ for every $x \in \mathbb{R}$, and there exist constants $\epsilon_0 \in (0, 1/2)$ and $M > 0$ such that the relative discrepancy $z_\epsilon(x) := (p_\epsilon(x) - q_\epsilon(x)) / q_\epsilon(x)$ satisfies
+  \item If $f'(0) = 0$, then at every fixed $x \in \mathbb{R}$ one has the pointwise expansion
+  \begin{equation}\label{eq:ptwise-defect}
+    p_\epsilon(x) - q_\epsilon(x) = \epsilon^2 \Delta_2[f](x) + o(\epsilon^2) \qquad (\epsilon \to 0^+).
+  \end{equation}
+  Suppose in addition that $\int_{-\infty}^\infty x^8 f(x)\,dx < \infty$ and there exist constants $\epsilon_0 \in (0, 1/2]$ and $M > 0$ such that the relative discrepancy $z_\epsilon(x) := (p_\epsilon(x) - q_\epsilon(x)) / q_\epsilon(x)$ satisfies
   \begin{equation}\label{eq:rel-dom}
     |z_\epsilon(x)| \le M \epsilon^2 (1 + x^4) \qquad \text{for all } x \in \mathbb{R} \text{ and all } \epsilon \in (0, \epsilon_0).
   \end{equation}
@@ -142,7 +151,7 @@ Let $f \in C^2(\mathbb{R}) \cap L^\infty(\mathbb{R})$ be a strictly positive sta
 \end{enumerate}
 \end{theorem}
 
-Next, we show that weakening full distributional or $C_c^\infty$-test-function agreement in Theorem~\ref{thm:main}(3) to agreement of the first two consolidated moments through $O(\tau_k^{-2})$ fails to characterize the normal law, and that the resulting non-Gaussian counterexample unconditionally satisfies all hypotheses of Theorem~\ref{thm:defect}(2).
+Next, we show that weakening full distributional or $C_c^\infty$-test-function agreement in Theorem~\ref{thm:main}(3) to agreement of the first two consolidated moments through second order fails to characterize the normal law, and that the resulting non-Gaussian counterexample unconditionally satisfies all hypotheses of Theorem~\ref{thm:defect}(2).
 
 \begin{proposition}[Insufficiency of second-order moment matching and unconditional KL verification]\label{prop:sharp}
 Put $V := \frac{53}{25}$ and define on $\mathbb{R}$ the strictly positive, even, $C^\infty$ probability density
@@ -151,14 +160,15 @@ Put $V := \frac{53}{25}$ and define on $\mathbb{R}$ the strictly positive, even,
     := \frac{\sqrt{V}}{125\sqrt{2\pi}}\bigl(82 + 16 V x^2 + 9 V^2 x^4\bigr) e^{-V x^2 / 2}.
 \end{equation}
 \begin{enumerate}
-  \item $f_{\mathrm{ce}}$ satisfies the standardization~\eqref{eq:std} with $\mathbb{E}[X^4] = \frac{135}{53}$ and $\kappa = -f_{\mathrm{ce}}''(0)/f_{\mathrm{ce}}(0) = \frac{53}{41}$. Under baseline $f_{\mathrm{ce}}$, both $P_{\mathrm{BLUE}}(0; 1, 1/\epsilon)$ and $\&(P_{0,1}, P_{0,1/\epsilon})$ have exact mean $0$ for every $\epsilon > 0$ and matching consolidated variance $1 - \epsilon^2 + o(\epsilon^2)$ as $\epsilon \to 0^+$ ($\int_{\mathbb{R}} \Delta_2[f_{\mathrm{ce}}](x)\,dx = \int_{\mathbb{R}} x^2 \Delta_2[f_{\mathrm{ce}}](x)\,dx = 0$), yet $f_{\mathrm{ce}}$ is non-Gaussian with nonzero fourth-moment defect $\int_{\mathbb{R}} x^4 \Delta_2[f_{\mathrm{ce}}](x)\,dx = \frac{41424}{115169}$.
+  \item $f_{\mathrm{ce}}$ satisfies the standardization~\eqref{eq:std} with $\mathbb{E}[X^4] = \frac{135}{53}$ and $\kappa = -f_{\mathrm{ce}}''(0)/f_{\mathrm{ce}}(0) = \frac{53}{41}$. Under baseline $f_{\mathrm{ce}}$, both $P_{\mathrm{BLUE}}(0; 1, 1/\epsilon)$ and $\&(P_{0,1}, P_{0,1/\epsilon})$ have exact mean $0$ for every $\epsilon > 0$ and variances agreeing through second order, both being $1 - \epsilon^2 + o(\epsilon^2)$ as $\epsilon \to 0^+$ ($\int_{\mathbb{R}} \Delta_2[f_{\mathrm{ce}}](x)\,dx = \int_{\mathbb{R}} x^2 \Delta_2[f_{\mathrm{ce}}](x)\,dx = 0$), yet $f_{\mathrm{ce}}$ is non-Gaussian with nonzero fourth-moment defect $\int_{\mathbb{R}} x^4 \Delta_2[f_{\mathrm{ce}}](x)\,dx = \frac{41424}{115169}$.
   \item Write $u := V x^2$ and $P(u) := 82 + 16 u + 9 u^2$. Then $\Delta_2[f_{\mathrm{ce}}](x) = \frac{\sqrt{V}}{125\sqrt{2\pi}} D(u) e^{-u/2}$ with
   \begin{equation}\label{eq:D-poly}
     D(u) = -24 + \frac{19938}{205} u - \frac{8372}{205} u^2 + \frac{3366}{1025} u^3,
   \end{equation}
   and $f_{\mathrm{ce}}$ satisfies all hypotheses of Theorem~\ref{thm:defect}(2) globally with $\epsilon_0 = \frac{1}{2}$ and $M = 23$:
   \[
-    |z_\epsilon(x)| \le 23\,\epsilon^2(1 + x^4) \qquad \forall x \in \mathbb{R},\; \forall \epsilon \in (0, 1/2).
+    |z_\epsilon(x)| \le \frac{2730772647205579}{123936768000000}\,\epsilon^2(1 + x^4)
+    < 23\,\epsilon^2(1 + x^4) \qquad \forall x \in \mathbb{R},\; \forall \epsilon \in (0, 1/2).
   \]
   Consequently,
   \begin{equation}\label{eq:ce-kl}
@@ -174,7 +184,7 @@ Proposition~\ref{prop:sharp} shows that full test-function agreement in Theorem~
 \begin{enumerate}
   \item \emph{Uncorrelated dependent errors}: If $(\varepsilon_1, \varepsilon_2)$ follows the standardized rotationally invariant bivariate Student-$t_\nu$ density $g_\nu(x_1, x_2) = \frac{\nu}{2\pi(\nu - 2)}\bigl(1 + \frac{x_1^2 + x_2^2}{\nu - 2}\bigr)^{-(\nu + 2)/2}$ ($\nu > 2$), then $\mathbb{E}[\varepsilon_j] = 0$, $\operatorname{Var}(\varepsilon_j) = 1$, and $\operatorname{Cov}(\varepsilon_1, \varepsilon_2) = 0$, so for $X_j = \sigma_j \varepsilon_j$ the inverse-variance combination $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$ remains the genuine Gauss--Markov BLUE and stays inside the $t_\nu$ scale family with scale $\sigma_* = \sigma_1\sigma_2/\sqrt{\sigma_1^2 + \sigma_2^2}$ and $|x|^{-\nu-1}$ tails, whereas marginal conflation $\&(P_{0,\sigma_1}, P_{0,\sigma_2})$ squares the tail to $|x|^{-2\nu-2}$, so the two operations disagree. Conversely, if arbitrary scale-dependent dependence is permitted (losing $\operatorname{Cov}(X_1, X_2) = 0$, so inverse-variance weights need not be BLUE) and continuity is also dropped, comonotonic coupling $X_1 = X_2 \sim \mathrm{Uniform}[-\sqrt{3}, \sqrt{3}]$ at equal scales $\sigma_1 = \sigma_2 = 1$ gives $\frac{1}{2}(X_1 + X_2) = X_1 \sim \&(P_{0,1}, P_{0,1})$ without normality.
   \item \emph{Infinite-variance location-scale laws}: For the standard Cauchy density $f_{\mathrm{C}}(x) = \pi^{-1}(1 + x^2)^{-1}$, Gauss--Markov BLUE is undefined because $\operatorname{Var}(X_j) = \infty$; moreover, every convex linear combination $(1 - w)X_1 + w X_2$ ($w \in [0, 1]$) of independent Cauchy draws remains Cauchy with infinite second moment, whereas $\&(P_{0,\sigma_1}, P_{0,\sigma_2})$ has density proportional to $((1 + x^2/\sigma_1^2)(1 + x^2/\sigma_2^2))^{-1} = O(x^{-4})$ and finite variance.
-  \item \emph{Open minimal-regularity questions}: Within the independent standardized model~\eqref{eq:std}, we do not construct counterexamples isolating global continuity, boundedness, $f(0) > 0$, or the point Peano hypothesis~\eqref{eq:peano}; whether Theorem~\ref{thm:main}(2) remains valid under bare $L^1 \cap L^2$ measurability (when $Z(\sigma, \tau_k) > 0$ a.e.) remains an interesting open problem.
+  \item \emph{Open regularity questions}: Within the independent standardized model~\eqref{eq:std}, Theorem~\ref{thm:main} establishes sufficiency of $f \in C^0(\mathbb{R}) \cap L^\infty(\mathbb{R})$, $f(0) > 0$, and the single-point Peano expansion~\eqref{eq:peano}; we do not claim necessity of these regularity hypotheses, and whether Theorem~\ref{thm:main}(2) remains valid under bare $L^1 \cap L^2$ measurability (when $0 < Z(\sigma, \tau_k) < \infty$) or at a single fixed scale pair $(\sigma_1, \sigma_2)$ remains open.
 \end{enumerate}
 \end{remark}
 
@@ -220,7 +230,7 @@ Fix $\mu \in \mathbb{R}$ and $\sigma_1, \sigma_2 > 0$, and note $\sigma_*^{-2} =
     = \frac{1}{2\pi \sigma_1 \sigma_2} \exp\!\left(-\frac{(x - \mu)^2}{2}\bigl(\sigma_1^{-2} + \sigma_2^{-2}\bigr)\right)
     = \frac{1}{2\pi \sigma_1 \sigma_2} \exp\!\left(-\frac{(x - \mu)^2}{2\sigma_*^2}\right).
 \]
-By Lemma~\ref{lem:gauss-norm} and the linear substitution $u = (x - \mu)/\sigma_*$, the normalizing constant is $Z(\sigma_1, \sigma_2) = \sigma_*(2\pi)^{-1/2}(\sigma_1 \sigma_2)^{-1} = (2\pi(\sigma_1^2 + \sigma_2^2))^{-1/2} > 0$, so dividing yields $f_{\&}(x; \mu, \sigma_1, \sigma_2) = (\sigma_*\sqrt{2\pi})^{-1} e^{-(x-\mu)^2/(2\sigma_*^2)} = f_{\mu,\sigma_*}(x)$.
+By Lemma~\ref{lem:gauss-norm} and the linear substitution $u = (x - \mu)/\sigma_*$, the normalizing constant is $Z(\sigma_1, \sigma_2) = \sigma_*(2\pi)^{-1/2}(\sigma_1 \sigma_2)^{-1} = (2\pi(\sigma_1^2 + \sigma_2^2))^{-1/2} \in (0, \infty)$, so dividing yields $f_{\&}(x; \mu, \sigma_1, \sigma_2) = (\sigma_*\sqrt{2\pi})^{-1} e^{-(x-\mu)^2/(2\sigma_*^2)} = f_{\mu,\sigma_*}(x)$.
 
 On the BLUE side, write $X_j = \mu + \sigma_j \varepsilon_j$ ($j = 1, 2$), and set $a := \frac{\sigma_1 \sigma_2^2}{\sigma_1^2 + \sigma_2^2}$ and $b := \frac{\sigma_1^2 \sigma_2}{\sigma_1^2 + \sigma_2^2}$. Then $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2) - \mu = a \varepsilon_1 + b \varepsilon_2$, and direct algebra gives $a^2 + b^2 = (\sigma_1^2 \sigma_2^4 + \sigma_1^4 \sigma_2^2) / (\sigma_1^2 + \sigma_2^2)^2 = \sigma_1^2 \sigma_2^2 / (\sigma_1^2 + \sigma_2^2) = \sigma_*^2$. By independence of $a\varepsilon_1$ and $b\varepsilon_2$, the density $p_{\mathrm{BLUE}}(x)$ of $\widehat{X}_{\mathrm{BLUE}}(\sigma_1, \sigma_2)$ at $x = \mu + z$ is given by the convolution integral
 \[
@@ -249,7 +259,7 @@ Thus (1) holds, setting $\tau_k := k\sigma$ gives (2), and (2) trivially implies
 We now establish the asymptotic expansions of the BLUE and conflation expectations as the scale ratio $\epsilon = \sigma / \tau \to 0^+$, and use them to prove $(3) \implies (4)$ of Theorem~\ref{thm:main} as well as Theorem~\ref{thm:defect}.
 
 \begin{lemma}[Asymptotic expansion of BLUE and conflation functionals]\label{lem:asymp}
-Let $f \in C^0(\mathbb{R}) \cap L^\infty(\mathbb{R})$ be a non-negative density satisfying~\eqref{eq:std}, with $f(0) > 0$ and $f$ twice differentiable at $x = 0$ in the sense of~\eqref{eq:peano}. Set $\kappa := -f''(0)/f(0)$. Then there exists $\epsilon_1 \in (0, 1/2]$ such that $\int_{\mathbb{R}} f(u) f(\epsilon u)\,du > 0$ for all $\epsilon \in (0, \epsilon_1]$, and for every $\psi \in C_c^2(\mathbb{R})$, as $\epsilon \to 0^+$,
+Let $f \in C^0(\mathbb{R}) \cap L^\infty(\mathbb{R})$ be a non-negative density satisfying~\eqref{eq:std}, with $f(0) > 0$ and $f$ twice differentiable at $x = 0$ in the sense of~\eqref{eq:peano}. Set $\kappa := -f''(0)/f(0)$. Then there exists $\epsilon_1 \in (0, 1/2]$ such that $0 < \int_{\mathbb{R}} f(u) f(\epsilon u)\,du \le \|f\|_\infty < \infty$ for all $\epsilon \in (0, \epsilon_1]$, and for every $\psi \in C_c^2(\mathbb{R})$, as $\epsilon \to 0^+$,
 \begin{align}
   \iint_{\mathbb{R}^2} \psi\!\left(\frac{x + \epsilon y}{1 + \epsilon^2}\right) f(x) f(y)\,dx\,dy
     &= \int_{-\infty}^\infty \psi(x) f(x)\,dx \nonumber \\
@@ -307,7 +317,7 @@ Notice that $|u^2 r(\epsilon u)| \le \|r\|_\infty u^2$, which belongs to $L^1(f(
        + \frac{\epsilon^2}{2} f''(0) \int_{-\infty}^\infty u^2 f(u)\,du + o(\epsilon^2) \\
     &= f(0)\Bigl(1 - \frac{1}{2}\kappa\epsilon^2 + o(\epsilon^2)\Bigr),
 \end{align*}
-which is strictly positive for all $\epsilon$ in some interval $(0, \epsilon_1]$ since $f(0) > 0$. Likewise,
+which is strictly positive (and at most $\|f\|_\infty$) for all $\epsilon$ in some interval $(0, \epsilon_1]$ since $f(0) > 0$. Likewise,
 \begin{align*}
   \int_{-\infty}^\infty \psi(x) f(x) f(\epsilon x)\,dx
     &= f(0)\int_{-\infty}^\infty \psi(x) f(x)\,dx
@@ -352,7 +362,7 @@ Setting $W(x) := f(x) + A_1(x) + A_2(x) \in C^0(\mathbb{R})$, identity~\eqref{eq
   \int_{-\infty}^\infty \psi''(x) W(x)\,dx = 0 \qquad \forall \psi \in C_c^\infty(\mathbb{R}).
 \end{equation}
 
-Pick a standard bump $\rho \in C_c^\infty((-1, 1))$ with $\int_{-1}^1 \rho(t)\,dt = 1$ (for example, setting $\rho(t) = c_*\exp(-(1 - t^2)^{-1})$ for $|t| < 1$ and $0$ otherwise), and set $m_1 := \int_{-1}^1 t\rho(t)\,dt$. Integrating by parts gives $\int_{-1}^1 \rho'(t)\,dt = 0$ and $\int_{-1}^1 t\rho'(t)\,dt = -\int_{-1}^1 \rho(t)\,dt = -1$. Defining $\chi_1(t) := -\rho'(t)$ and $\chi_0(t) := \rho(t) - m_1 \chi_1(t)$ in $C_c^\infty((-1, 1))$, we obtain
+Pick a non-negative bump $\rho \in C_c^\infty((-1, 1))$ supported strictly inside $(-1, 1)$ with $\int_{-1}^1 \rho(t)\,dt = 1$ (specifically, $\rho(t) := c_*\exp(-(1 - 4 t^2)^{-1})$ for $|t| < 1/2$ and $0$ for $|t| \ge 1/2$, so $\operatorname{supp}\rho = [-1/2, 1/2] \subset (-1, 1)$), and set $m_1 := \int_{-1}^1 t\rho(t)\,dt$. Integrating by parts gives $\int_{-1}^1 \rho'(t)\,dt = 0$ and $\int_{-1}^1 t\rho'(t)\,dt = -\int_{-1}^1 \rho(t)\,dt = -1$. Defining $\chi_1(t) := -\rho'(t)$ and $\chi_0(t) := \rho(t) - m_1 \chi_1(t)$ in $C_c^\infty((-1, 1))$, we obtain
 \[
   \int_{-1}^1 \chi_0(t)\,dt = 1, \quad
   \int_{-1}^1 t\chi_0(t)\,dt = 0, \quad
@@ -369,7 +379,7 @@ By construction, $\int_{-R}^R \tilde{\eta}(t)\,dt = 0$ and $\int_{-R}^R t\tilde{
 \[
   \int_{-\infty}^\infty \eta(x)\bigl(W(x) - c_0 - c_1 x\bigr)\,dx = 0 \qquad \forall \eta \in C_c^\infty(\mathbb{R}).
 \]
-If $W(x_0) - c_0 - c_1 x_0 \neq 0$ at some $x_0 \in \mathbb{R}$, continuity of $W$ would give $|W(x) - c_0 - c_1 x| \ge \delta > 0$ with constant sign on $(x_0 - \delta', x_0 + \delta')$, contradicted by testing against $\eta(x) = \rho((x - x_0)/\delta')$. Thus $W(x) = c_0 + c_1 x$ for all $x \in \mathbb{R}$, i.e.,
+If $W(x_0) - c_0 - c_1 x_0 \neq 0$ at some $x_0 \in \mathbb{R}$, continuity of $W$ would give $|W(x) - c_0 - c_1 x| \ge \delta > 0$ with constant sign on $(x_0 - \delta', x_0 + \delta')$, contradicted by testing against $\eta(x) = \rho((x - x_0)/\delta') \in C_c^\infty((x_0 - \delta', x_0 + \delta'))$. Thus $W(x) = c_0 + c_1 x$ for all $x \in \mathbb{R}$, i.e.,
 \begin{equation}\label{eq:f-int-eq}
   f(x) = c_0 + c_1 x - \int_0^x 2 t f(t)\,dt - \int_0^x \left(\int_0^s \kappa(t^2 - 1) f(t)\,dt\right) ds.
 \end{equation}
@@ -377,7 +387,7 @@ Since $f \in C^0(\mathbb{R})$, the right-hand side of~\eqref{eq:f-int-eq} lies i
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-The implications $(4) \implies (1) \implies (2) \implies (3)$ were proved in Lemma~\ref{lem:direct}. Assume now that (3) holds for some $\mu \in \mathbb{R}$, $\sigma > 0$, and $\tau_k \to +\infty$. Set $\epsilon_k := \sigma / \tau_k \to 0^+$. Under the affine change of variable $x \mapsto \mu + \sigma x$, for any $\psi \in C_c^\infty(\mathbb{R})$ define $\tilde{\psi}(u) := \psi(\mu + \sigma u) \in C_c^\infty(\mathbb{R})$. Since $\widehat{X}_{\mathrm{BLUE}}(\sigma, \tau_k) = \mu + \sigma \frac{\varepsilon_1 + \epsilon_k \varepsilon_2}{1 + \epsilon_k^2}$ ($\varepsilon_1, \varepsilon_2$ independent with density $f$) and $f_{\&}(\mu + \sigma x; \mu, \sigma, \sigma/\epsilon_k)\sigma = f(x)f(\epsilon_k x) / \int_{\mathbb{R}} f(u)f(\epsilon_k u)\,du$, applying Condition (3) to $u \mapsto \psi((u - \mu)/\sigma) \in C_c^\infty(\mathbb{R})$ gives, for every $\psi \in C_c^\infty(\mathbb{R})$,
+The implications $(4) \implies (1) \implies (2) \implies (3)$ were proved in Lemma~\ref{lem:direct}. Assume now that (3) holds for some $\mu \in \mathbb{R}$, $\sigma > 0$, and $\tau_k \to +\infty$. Set $\epsilon_k := \sigma / \tau_k \to 0^+$. Since $\widehat{X}_{\mathrm{BLUE}}(\sigma, \tau_k) = \mu + \sigma \frac{\varepsilon_1 + \epsilon_k \varepsilon_2}{1 + \epsilon_k^2}$ ($\varepsilon_1, \varepsilon_2$ independent with density $f$) and $f_{\&}(\mu + \sigma x; \mu, \sigma, \sigma/\epsilon_k)\sigma = f(x)f(\epsilon_k x) / \int_{\mathbb{R}} f(u)f(\epsilon_k u)\,du$, applying Condition (3) to $u \mapsto \psi((u - \mu)/\sigma) \in C_c^\infty(\mathbb{R})$ gives, for every $\psi \in C_c^\infty(\mathbb{R})$,
 \[
   \iint_{\mathbb{R}^2} \psi\!\left(\frac{x + \epsilon_k y}{1 + \epsilon_k^2}\right) f(x) f(y)\,dx\,dy
     - \frac{\int_{-\infty}^\infty \psi(x) f(x) f(\epsilon_k x)\,dx}{\int_{-\infty}^\infty f(u) f(\epsilon_k u)\,du}
@@ -415,7 +425,25 @@ Define $w(x) := f'(x) + x f(x) \in C^\infty(\mathbb{R})$. Direct differentiation
 \end{align*}
 Subtracting~\eqref{eq:conf-exp} from~\eqref{eq:blue-exp} immediately yields~\eqref{eq:weak-defect}--\eqref{eq:delta2}.
 
-(2) Define $\Phi(z) := (1 + z)\log(1 + z) - z$ for $z > -1$. Notice $\Phi(0) = \Phi'(0) = 0$ and $\Phi''(z) = (1 + z)^{-1} > 0$, so $\Phi(z) \ge 0$ for all $z > -1$ and $\lim_{z \to 0} \Phi(z)/z^2 = 1/2$ (with $\Phi(0)/0^2 := 1/2$). Moreover, because $1 + z > 0$ and $\log(1 + z) \le z$ for every $z > -1$, multiplying by $1 + z$ gives $(1 + z)\log(1 + z) \le (1 + z)z = z + z^2$, and hence the global quadratic upper bound
+(2) First we prove~\eqref{eq:ptwise-defect} directly from $f \in C^2(\mathbb{R}) \cap L^\infty(\mathbb{R})$,~\eqref{eq:std}, and $f'(0) = 0$. Fix $x \in \mathbb{R}$ and write $p_\epsilon(x) = (1 + \epsilon^2)\int_{-\infty}^\infty f(x + h_\epsilon(x, y)) f(y)\,dy$, where $h_\epsilon(x, y) := \epsilon^2 x - \epsilon y$. Define at this fixed $x$ the normalized second-order Taylor remainder
+\[
+  \tilde{r}_x(h) :=
+  \begin{cases}
+    \dfrac{f(x + h) - f(x) - h f'(x)}{h^2} - \dfrac{1}{2} f''(x), & h \neq 0, \\[8pt]
+    0, & h = 0.
+  \end{cases}
+\]
+Because $f \in C^2(\mathbb{R}) \cap L^\infty(\mathbb{R})$, $\lim_{h \to 0} \tilde{r}_x(h) = 0$, while for $|h| > 1$ one has $|\tilde{r}_x(h)| \le 2\|f\|_\infty + |f'(x)| + \frac{1}{2}|f''(x)|$; hence $\|\tilde{r}_x\|_\infty < \infty$ globally in $h \in \mathbb{R}$. Substituting $f(x + h_\epsilon) = f(x) + h_\epsilon f'(x) + \frac{1}{2} h_\epsilon^2 f''(x) + h_\epsilon^2 \tilde{r}_x(h_\epsilon)$ and using $\int_{\mathbb{R}} h_\epsilon(x, y) f(y)\,dy = \epsilon^2 x$ and $\int_{\mathbb{R}} h_\epsilon(x, y)^2 f(y)\,dy = \epsilon^2 + \epsilon^4 x^2$ by~\eqref{eq:std}, together with $\epsilon^{-2} h_\epsilon(x, y)^2 |\tilde{r}_x(h_\epsilon(x, y))| \le 2\|\tilde{r}_x\|_\infty(x^2 + y^2) \in L^1(f(y)\,dy)$ for $\epsilon \in (0, 1/2]$ and $\tilde{r}_x(h_\epsilon(x, y)) \to 0$ pointwise as $\epsilon \to 0^+$, Dominated Convergence gives
+\[
+\begin{aligned}
+  p_\epsilon(x)
+    &= (1 + \epsilon^2)\left[f(x) + \epsilon^2 x f'(x) + \frac{\epsilon^2}{2} f''(x) + o(\epsilon^2)\right] \\
+    &= f(x) + \epsilon^2\left(f(x) + x f'(x) + \frac{1}{2} f''(x)\right) + o(\epsilon^2).
+\end{aligned}
+\]
+Meanwhile, since $f'(0) = 0$, $f(\epsilon x) = f(0)(1 - \frac{1}{2}\kappa\epsilon^2 x^2) + o(\epsilon^2)$ at fixed $x$ and $\int_{\mathbb{R}} f(u)f(\epsilon u)\,du = f(0)(1 - \frac{1}{2}\kappa\epsilon^2 + o(\epsilon^2))$ by Lemma~\ref{lem:asymp}, so $q_\epsilon(x) = f(x) - \frac{1}{2}\kappa\epsilon^2(x^2 - 1)f(x) + o(\epsilon^2)$. Subtracting yields~\eqref{eq:ptwise-defect}.
+
+Next define $\Phi(z) := (1 + z)\log(1 + z) - z$ for $z > -1$. Notice $\Phi(0) = \Phi'(0) = 0$ and $\Phi''(z) = (1 + z)^{-1} > 0$, so $\Phi(z) \ge 0$ for all $z > -1$ and $\lim_{z \to 0} \Phi(z)/z^2 = 1/2$ (with $\Phi(0)/0^2 := 1/2$). Moreover, because $1 + z > 0$ and $\log(1 + z) \le z$ for every $z > -1$, multiplying by $1 + z$ gives $(1 + z)\log(1 + z) \le (1 + z)z = z + z^2$, and hence the global quadratic upper bound
 \begin{equation}\label{eq:phi-global}
   0 \le \Phi(z) \le z^2 \qquad \forall z > -1.
 \end{equation}
@@ -425,7 +453,7 @@ Since $f$ is strictly positive on $\mathbb{R}$, both $p_\epsilon(x)$ and $q_\eps
     = \int_{-\infty}^\infty q_\epsilon(x)\bigl((1 + z_\epsilon(x))\log(1 + z_\epsilon(x)) - z_\epsilon(x)\bigr)\,dx
     = \int_{-\infty}^\infty q_\epsilon(x) \Phi(z_\epsilon(x))\,dx.
 \]
-For every $x \in \mathbb{R}$, $q_\epsilon(x) = f(x)f(\epsilon x) / \int_{\mathbb{R}} f(u)f(\epsilon u)\,du \to f(x)$ as $\epsilon \to 0^+$, and by Lemma~\ref{lem:asymp} there exists $\epsilon_1 \in (0, 1/2]$ such that $\int_{\mathbb{R}} f(u)f(\epsilon u)\,du \ge \frac{1}{2} f(0)$ for all $\epsilon \in (0, \epsilon_1]$, whence $q_\epsilon(x) \le \frac{2\|f\|_\infty}{f(0)} f(x)$. Furthermore, $\epsilon^{-2} z_\epsilon(x) = \frac{\Delta_2[f](x) + R_\epsilon(x)}{q_\epsilon(x)} \to \frac{\Delta_2[f](x)}{f(x)}$ and $z_\epsilon(x) \to 0$ pointwise on $\mathbb{R}$ as $\epsilon \to 0^+$, so $q_\epsilon(x)\,\epsilon^{-4}\Phi(z_\epsilon(x)) \to \frac{1}{2}\frac{(\Delta_2[f](x))^2}{f(x)}$ for every $x \in \mathbb{R}$. By~\eqref{eq:rel-dom} and the global bound~\eqref{eq:phi-global}---which requires no case split across $-1 < z_\epsilon(x) < -1/2$, $|z_\epsilon(x)| \le 1/2$, or $z_\epsilon(x) > 1/2$---for all $\epsilon \in (0, \min(\epsilon_0, \epsilon_1))$ and all $x \in \mathbb{R}$,
+For every $x \in \mathbb{R}$, $q_\epsilon(x) \to f(x)$ as $\epsilon \to 0^+$, and by Lemma~\ref{lem:asymp} there exists $\epsilon_1 \in (0, 1/2]$ such that $\int_{\mathbb{R}} f(u)f(\epsilon u)\,du \ge \frac{1}{2} f(0)$ for all $\epsilon \in (0, \epsilon_1]$, whence $q_\epsilon(x) \le \frac{2\|f\|_\infty}{f(0)} f(x)$. By~\eqref{eq:ptwise-defect}, $\epsilon^{-2} z_\epsilon(x) = \epsilon^{-2}(p_\epsilon(x) - q_\epsilon(x))/q_\epsilon(x) \to \Delta_2[f](x)/f(x)$ and $z_\epsilon(x) \to 0$ pointwise on $\mathbb{R}$ as $\epsilon \to 0^+$, so $q_\epsilon(x)\,\epsilon^{-4}\Phi(z_\epsilon(x)) \to \frac{1}{2}\frac{(\Delta_2[f](x))^2}{f(x)}$ for every $x \in \mathbb{R}$. By~\eqref{eq:rel-dom} and~\eqref{eq:phi-global}, for all $\epsilon \in (0, \min(\epsilon_0, \epsilon_1))$ and all $x \in \mathbb{R}$,
 \[
   0 \le q_\epsilon(x)\,\epsilon^{-4}\Phi(z_\epsilon(x))
     \le \frac{2\|f\|_\infty}{f(0)} f(x)\,\epsilon^{-4} z_\epsilon(x)^2
@@ -435,7 +463,7 @@ Since $(1 + x^4)^2 f(x) \in L^1(\mathbb{R})$ by $\int_{\mathbb{R}} x^8 f(x)\,dx 
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:sharp}]
-(1) Recall from Lemma~\ref{lem:gauss-norm} and repeated integration by parts of $y^{2m-1}(e^{-y^2/2})'$ that the standard Gaussian even moments $M_{2m} := \int_{\mathbb{R}} y^{2m} e^{-y^2/2}\,dy$ are $M_0 = \sqrt{2\pi}$, $M_2 = \sqrt{2\pi}$, $M_4 = 3\sqrt{2\pi}$, $M_6 = 15\sqrt{2\pi}$, $M_8 = 105\sqrt{2\pi}$, and $M_{10} = 945\sqrt{2\pi}$. Set $P(u) := 82 + 16 u + 9 u^2 > 0$ and $g(y) := P(y^2) e^{-y^2/2}$. Then
+(1) Recall from Lemma~\ref{lem:gauss-norm} and repeated integration by parts of $y^{2m-1}(e^{-y^2/2})'$ that the standard Gaussian even moments $\mathbb{E}[S^{2m}] = m_{2m}$ ($S \sim \mathcal{N}(0, 1)$) obey $m_0 = 1$ and $m_{2m} = (2m - 1)m_{2m-2}$, giving $(m_0, m_2, m_4, m_6, m_8, m_{10}) = (1, 1, 3, 15, 105, 945)$. Set $P(u) := 82 + 16 u + 9 u^2 > 0$ and $g(y) := P(y^2) e^{-y^2/2}$. Then
 \begin{align*}
   \int_{-\infty}^\infty g(y)\,dy &= (82 + 16 \cdot 1 + 9 \cdot 3)\sqrt{2\pi} = 125\sqrt{2\pi}, \\
   \int_{-\infty}^\infty y^2 g(y)\,dy &= (82 \cdot 1 + 16 \cdot 3 + 9 \cdot 15)\sqrt{2\pi} = 265\sqrt{2\pi}, \\
@@ -452,41 +480,66 @@ since $\frac{1}{2} \cdot \frac{53}{41} \cdot \bigl(\frac{135}{53} - 1\bigr) = 1$
 
 (2) Writing $u = V x^2$ and $c_* := \frac{\sqrt{V}}{125\sqrt{2\pi}}$, direct differentiation gives $f_{\mathrm{ce}}'(x) = c_* V x Q_1(u) e^{-u/2}$ with $Q_1(u) = 2 P'(u) - P(u) = -50 + 20 u - 9 u^2$, and $f_{\mathrm{ce}}''(x) = c_* V\bigl(Q_1(u) + 2 u Q_1'(u) - u Q_1(u)\bigr) e^{-u/2}$. Substituting $V = \frac{53}{25}$ and $\kappa = \frac{53}{41}$ into~\eqref{eq:delta2} yields $\Delta_2[f_{\mathrm{ce}}](x) = c_* D(u) e^{-u/2}$ with $D(u)$ given by~\eqref{eq:D-poly}. Integrating against $x^{2m}$ via $y = \sqrt{V} x$ confirms $\int_{\mathbb{R}} \Delta_2[f_{\mathrm{ce}}](x)\,dx = 0$, $\int_{\mathbb{R}} x^2 \Delta_2[f_{\mathrm{ce}}](x)\,dx = 0$, and $\int_{\mathbb{R}} x^4 \Delta_2[f_{\mathrm{ce}}](x)\,dx = \frac{1}{125 V^2}\bigl(-24\cdot 3 + \frac{19938}{205}\cdot 15 - \frac{8372}{205}\cdot 105 + \frac{3366}{1025}\cdot 945\bigr) = \frac{41424}{115169} \neq 0$.
 
-To verify~\eqref{eq:rel-dom} globally without truncation, compute $p_\epsilon(x) = (1 + \epsilon^2)\int_{\mathbb{R}} f_{\mathrm{ce}}((1+\epsilon^2)x - \epsilon y) f_{\mathrm{ce}}(y)\,dy$ via the orthogonal shift $y = \epsilon x + w$, $(1 + \epsilon^2)x - \epsilon y = x - \epsilon w$, for which $(x - \epsilon w)^2 + (\epsilon x + w)^2 = (1 + \epsilon^2)(x^2 + w^2)$. Setting $s = \sqrt{V(1 + \epsilon^2)}\,w$, both $p_\epsilon(x)$ and $q_\epsilon(x)$ carry the identical Gaussian factor $G_\epsilon(x) := \frac{\sqrt{V(1+\epsilon^2)}}{\sqrt{2\pi}} e^{-V(1+\epsilon^2)x^2 / 2}$:
+To verify~\eqref{eq:rel-dom} globally without truncation, compute $p_\epsilon(x) = (1 + \epsilon^2)\int_{\mathbb{R}} f_{\mathrm{ce}}((1+\epsilon^2)x - \epsilon y) f_{\mathrm{ce}}(y)\,dy$ via the orthogonal shift $y = \epsilon x + w$, $(1 + \epsilon^2)x - \epsilon y = x - \epsilon w$, for which $(x - \epsilon w)^2 + (\epsilon x + w)^2 = (1 + \epsilon^2)(x^2 + w^2)$. Setting $s = \sqrt{V(1 + \epsilon^2)}\,w$ and $t := \epsilon^2$, both $p_\epsilon(x)$ and $q_\epsilon(x)$ carry the identical Gaussian factor $G_\epsilon(x) := \frac{\sqrt{V(1+t)}}{\sqrt{2\pi}} e^{-V(1+t)x^2 / 2}$. Clearing $(1 + t)^4$ inside each Gaussian expectation defines two exact integer polynomials $N_p \in \mathbb{Z}[u, t]$ and $N_z \in \mathbb{Z}[t]$ via $m_{2j} = (2j-1)!!$:
 \begin{align*}
-  p_\epsilon(x)
-    &= \frac{G_\epsilon(x)}{125^2}\,
-       \mathbb{E}_{S \sim \mathcal{N}(0,1)}\!\left[P\!\left(\Bigl(\sqrt{u} - \frac{\epsilon S}{\sqrt{1+\epsilon^2}}\Bigr)^{\!2}\right)
-       P\!\left(\Bigl(\epsilon\sqrt{u} + \frac{S}{\sqrt{1+\epsilon^2}}\Bigr)^{\!2}\right)\right], \\
-  q_\epsilon(x)
-    &= G_\epsilon(x)\,
-       \frac{P(u) P(\epsilon^2 u)}{\mathbb{E}_{S \sim \mathcal{N}(0,1)}\!\bigl[P(S^2/(1+\epsilon^2))\,P(\epsilon^2 S^2/(1+\epsilon^2))\bigr]}.
+  N_p(u, t)
+    &:= (1 + t)^4\,\mathbb{E}_{S \sim \mathcal{N}(0,1)}\!\left[
+         P\!\left(\Bigl(\sqrt{u} - \frac{\epsilon S}{\sqrt{1+t}}\Bigr)^{\!2}\right)
+         P\!\left(\Bigl(\epsilon\sqrt{u} + \frac{S}{\sqrt{1+t}}\Bigr)^{\!2}\right)\right], \\
+  N_z(t)
+    &:= (1 + t)^4\,\mathbb{E}_{S \sim \mathcal{N}(0,1)}\!\left[
+         P\!\left(\frac{S^2}{1+t}\right) P\!\left(\frac{t S^2}{1+t}\right)\right],
 \end{align*}
-Clearing $(1 + \epsilon^2)^4$ in both expectations cancels $G_\epsilon(x)$ identically in $z_\epsilon(x) = p_\epsilon(x)/q_\epsilon(x) - 1$, yielding the exact rational representation
+so that $p_\epsilon(x) = \frac{G_\epsilon(x)}{125^2(1+t)^4} N_p(u, t)$ and $q_\epsilon(x) = \frac{G_\epsilon(x)(1+t)^4 P(u) P(t u)}{N_z(t)}$. Canceling $G_\epsilon(x)$ identically in $z_\epsilon(x) = p_\epsilon(x)/q_\epsilon(x) - 1$ gives the exact rational representation
 \[
-  z_\epsilon(x) = \frac{\epsilon^2 \sum_{k=0}^4 \sum_{m=0}^9 c_{k,m} u^k \epsilon^{2m}}{125^2(1+\epsilon^2)^8 P(u) P(\epsilon^2 u)},
+\begin{aligned}
+  z_\epsilon(x)
+    &= \frac{\operatorname{Diff}(u, t)}{125^2(1+t)^8 P(u) P(t u)}, \\
+  \operatorname{Diff}(u, t)
+    &:= N_p(u, t) N_z(t) - 125^2(1+t)^8 P(u) P(t u)
+      = t \sum_{k=0}^4 \sum_{m=0}^9 c_{k,m} u^k t^m,
+\end{aligned}
 \]
-whose $m = 0$ numerator polynomial is $125^2 \cdot 82\,D(u)$ (so $R_\epsilon(x) \to 0$ pointwise). Because $(1 + \epsilon^2)^8 \ge 1$, $P(\epsilon^2 u) \ge 82$, and $P(u) \ge 82 + 9 u^2$, we have $\frac{1}{P(u)} \le \frac{1}{82}$, $\frac{u}{P(u)} \le \frac{1}{54}$, $\frac{u^2}{P(u)} \le \frac{1}{9}$, and $\frac{u^k}{P(u)} \le \frac{1 + u^2}{9} \le \frac{V^2}{9}(1 + x^4)$ for $k \in \{3, 4\}$; summing $|c_{k,m}| 4^{-m}$ over all $43$ nonzero monomials for $\epsilon \in (0, 1/2)$ gives $|z_\epsilon(x)| \le \frac{2730772647205579}{123936768000000}\,\epsilon^2(1 + x^4) < 23\,\epsilon^2(1 + x^4)$. Since $\int_{\mathbb{R}} x^8 f_{\mathrm{ce}}(x)\,dx < \infty$, Theorem~\ref{thm:defect}(2) applies unconditionally and substituting $y = \sqrt{V} x$ yields~\eqref{eq:ce-kl}.
+having $43$ nonzero integer monomials $c_{k,m}$ and $m = 0$ coefficient $\sum_{k=0}^3 c_{k,0} u^k = 125^2 \cdot 82\,D(u)$. Because $(1 + t)^8 \ge 1$, $P(t u) \ge 82$, and $P(u) = 82 + 16 u + 9 u^2$, we have $\frac{u^k}{P(u)} \le w_k(1 + x^4)$ for all $x \in \mathbb{R}$ with exact envelope weights $w_0 = \frac{1}{82}$, $w_1 = \frac{1}{54}$ (since $82 + 16 u + 9 u^2 \ge 16 u + 2\sqrt{82\cdot 9}\,u > 54 u$), $w_2 = \frac{1}{9}$, and $w_3 = w_4 = \frac{V^2}{9} = \frac{2809}{5625}$ (for $k = 3$, if $u \le 1$ then $\frac{u^3}{P(u)} \le \frac{1}{107} < \frac{V^2}{9}$, while if $u > 1$ then $\frac{u^3}{P(u)} \le \frac{u^4}{9 u^2} = \frac{V^2 x^4}{9}$; and for $k = 4$, $\frac{u^4}{P(u)} \le \frac{u^4}{9 u^2} = \frac{V^2 x^4}{9}$ for all $u \ge 0$). Summing $S_k := \sum_{m=0}^9 |c_{k,m}| 4^{-m}$ for $t = \epsilon^2 \in (0, 1/4)$ across the five $u$-degrees recorded in Table~\ref{tab:majorant} yields $|z_\epsilon(x)| \le M_{\mathrm{exact}}\epsilon^2(1 + x^4)$ with $M_{\mathrm{exact}} = \frac{1}{125^2\cdot 82}\sum_{k=0}^4 w_k S_k = \frac{2730772647205579}{123936768000000} < 23$. Since $\int_{\mathbb{R}} x^8 f_{\mathrm{ce}}(x)\,dx < \infty$, Theorem~\ref{thm:defect}(2) applies with $\epsilon_0 = \frac{1}{2}$ and $M = 23$, and substituting $y = \sqrt{V} x$ yields~\eqref{eq:ce-kl}.
 \end{proof}
 
+\begin{table}[htbp]
+\centering
+\caption{Degree-grouped exact rational coefficient sums $S_k = |c_{k,0}| + |c_{k,1}| 4^{-1} + \dots + |c_{k,9}| 4^{-9}$ of the $43$-term discrepancy numerator $\operatorname{Diff}(u,t)$ for $t = \epsilon^2 \in (0, 1/4)$, proving $M_{\mathrm{exact}} < 23$ in Proposition~\ref{prop:sharp}(2).}\label{tab:majorant}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$k$ & Terms & Weighted sum $S_k$ & Weight $w_k$ & Contribution $\frac{w_k S_k}{125^2 \cdot 82}$ & Decimal \\
+\midrule
+$0$ & $7$ & $\dfrac{6989490675}{128}$ & $\dfrac{1}{82}$ & $\dfrac{279579627}{537920000}$ & $0.519742$ \\[6pt]
+$1$ & $8$ & $\dfrac{1394243057625}{4096}$ & $\dfrac{1}{54}$ & $\dfrac{3717981487}{755712000}$ & $4.919839$ \\[6pt]
+$2$ & $9$ & $\dfrac{2228373296425}{16384}$ & $\dfrac{1}{9}$ & $\dfrac{89134931857}{7557120000}$ & $11.794828$ \\[6pt]
+$3$ & $10$ & $\dfrac{764267124375}{65536}$ & $\dfrac{2809}{5625}$ & $\dfrac{381658018199}{83968000000}$ & $4.545279$ \\[6pt]
+$4$ & $9$ & $\dfrac{170773059375}{262144}$ & $\dfrac{2809}{5625}$ & $\dfrac{17056054179}{67174400000}$ & $0.253907$ \\[4pt]
+\midrule
+Total & $43$ & --- & --- & $\dfrac{2730772647205579}{123936768000000}$ & $22.033596$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{remark}[Verification scope and reproducible container audit]
-Every theorem in this paper is proved analytically in the text above without computer assistance. To separate analytical proofs from machine-checked algebra and numerical quadrature, Table~\ref{tab:verify} lists the exact scope of the standalone Python~3 script \code{anc/verify.py} (standard library only, \code{RuntimeError}-guarded, replayed offline in \code{python:3.12.7-slim}), archived at \href{https://doi.org/10.5281/zenodo.24959703}{\nolinkurl{doi:10.5281/zenodo.24959703}} and \url{https://github.com/tommac/blue-conflation-normal}.
+Every theorem in this paper is proved analytically in the text above without computer assistance. Table~\ref{tab:verify} separates those analytical proofs from the exact rational polynomial checks (\code{Fraction}) and floating-point quadrature diagnostics in the standalone Python~3 script \texttt{anc/verify.py} (standard library only, \code{RuntimeError}-guarded). Build-time standard-library output is recorded in \texttt{anc/\allowbreak verification-\allowbreak output.txt}, isolated offline container replay is configured in \texttt{.github/\allowbreak workflows/\allowbreak verify.yml} using \texttt{python:3.12.7-\allowbreak slim}, and the release bundle is archived at \href{https://doi.org/10.5281/zenodo.25202760}{doi:10.5281/\allowbreak zenodo.\allowbreak 25202760} (\href{https://github.com/tommac/blue-conflation-normal}{source repository}).
 \end{remark}
 
 \begin{table}[htbp]
 \centering
-\caption{Verification scope separating analytical paper proofs from exact symbolic checks over $\mathbb{Q}$ and certified quadrature in \texttt{anc/verify.py}.}\label{tab:verify}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}@{}}
+\caption{Verification scope separating analytical proofs from exact symbolic checks over $\mathbb{Q}$ and numerical quadrature diagnostics in \texttt{anc/verify.py}.}\label{tab:verify}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}@{}}
 \toprule
 Result & Method in \code{anc/verify.py} & Exact scope and analytical boundary \\
 \midrule
-Theorem~\ref{thm:main} \& Lemma~\ref{lem:bootstrap} & Symbolic $\mathbb{Q}[x,y][[\epsilon]]/(\epsilon^3)$ \& $\mathbb{Q}[x]$ operator algebra & Checks $u(\epsilon)$ Taylor coefficients and $(\frac{d}{dx}+x)^2$ factorization identically over $\mathbb{Q}$; Dominated Convergence and du Bois-Reymond $C^\infty$ bootstrap are pure paper proofs. \\
+Theorem~\ref{thm:main} \& Lemma~\ref{lem:bootstrap} & Symbolic $\mathbb{Q}[x,y][[\epsilon]]/(\epsilon^3)$ \& $\mathbb{Q}[x]$ operator algebra & Checks $u(\epsilon)$ Taylor coefficients and $(\frac{d}{dx}+x)^2$ factorization identically over $\mathbb{Q}$; Dominated Convergence and du Bois-Reymond $C^\infty$ bootstrap are analytical proofs. \\
 \addlinespace[3pt]
-Lemmas~\ref{lem:gauss-norm}--\ref{lem:direct} & 2D- vs.\ 1D-quadrature + $\mathbb{Q}[z,y,a,b]$ ring identity & Compares unreduced 2D integral $\int_{\mathbb{R}^2} e^{-(x^2+y^2)/2}\,dx\,dy$ against 1D rational integral $\int_{\mathbb{R}} \frac{2}{1+t^2}\,dt$ with tail bounds, and proves completion of the square symbolically in $\mathbb{Q}[z,y,a,b]$. \\
+Lemmas~\ref{lem:gauss-norm}--\ref{lem:direct} & Separable 1D quadratures + $\mathbb{Q}[z,y,a,b]$ identity & Compares separable 1D Gaussian square $(\int_{-10}^{10} e^{-x^2/2}\,dx)^2$ (1D tail $< 4\times 10^{-23}$) against 1D rational integral $\int_{-25}^{25} \frac{2}{1+t^2}\,dt$ + arctan tail, and verifies completion of the square in $\mathbb{Q}[z,y,a,b]$. \\
 \addlinespace[3pt]
-Proposition~\ref{prop:sharp}(1)--(2) & Exact polynomial algebra in $\mathbb{Q}[u, \epsilon^2]$ & Derives $D(u)$, proves $\int x^{2m}\Delta_2[f_{\mathrm{ce}}] = (0, 0, \frac{41424}{115169})$, expands $z_\epsilon(x)$ over $\mathbb{Q}[u,\epsilon^2]$ (43 monomials), matches its $O(\epsilon^2)$ term to $D(u)/P(u)$, and certifies $M < 23$. \\
+Proposition~\ref{prop:sharp}(1)--(2) \& Table~\ref{tab:majorant} & Exact polynomial algebra in $\mathbb{Q}[u, \epsilon^2]$ & Derives $D(u)$, proves $\int x^{2m}\Delta_2[f_{\mathrm{ce}}] = (0, 0, \frac{41424}{115169})$, expands $\operatorname{Diff}(u,t)$ over $\mathbb{Q}[u,t]$ ($43$ monomials), and verifies all $5$ exact rational rows of Table~\ref{tab:majorant} ($M_{\mathrm{exact}} < 23$). \\
 \addlinespace[3pt]
-Equation~\eqref{eq:ce-kl} \& Theorem~\ref{thm:defect}(2) & Dual-grid 1D Simpson + analytic tail bound & Evaluates $I_{\mathrm{KL}}(f_{\mathrm{ce}}) = 0.039689747877$ ($N=2000$ vs.\ $4000$ shift $< 10^{-15}$, tail $|y|>14$ $< 10^{-38}$) and checks $O(\epsilon^2)$ convergence of closed-form $D_{\mathrm{KL}}(p_\epsilon\|q_\epsilon)/\epsilon^4$ across $\epsilon \in \{10^{-2}, 2\cdot 10^{-3}, 5\cdot 10^{-4}\}$. \\
+Equation~\eqref{eq:ce-kl} \& Theorem~\ref{thm:defect}(2) & Dual-grid 1D Simpson + analytical tail bound & Estimates $I_{\mathrm{KL}}(f_{\mathrm{ce}}) \approx 0.039689747877$ ($N=2000$ vs.\ $4000$ grid shift $< 10^{-14}$; analytical tail $|y|\ge 14$ bounded by $\frac{8\cdot 14^7 e^{-98}}{250\sqrt{2\pi}} < 3.8\times 10^{-37}$) and runs cancellation-free finite-$\epsilon$ KL rate diagnostics at $\epsilon \in \{10^{-2}, 2\cdot 10^{-3}, 5\cdot 10^{-4}\}$. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -497,11 +550,6 @@ Equation~\eqref{eq:ce-kl} \& Theorem~\ref{thm:defect}(2) & Dual-grid 1D Simpson 
 W.~Bryc, \emph{The Normal Distribution: Characterizations with Applications},
 Lecture Notes in Statistics, vol.~100, Springer-Verlag, New York, 1995,
 \href{https://doi.org/10.1007/978-1-4612-2560-7}{\nolinkurl{doi:10.1007/978-1-4612-2560-7}}.
-
-\bibitem{Ferguson1962}
-T.~S. Ferguson, Location and scale parameters in exponential families of distributions,
-\emph{Ann. Math. Statist.} \textbf{33} (1962), 986--1001,
-\href{https://doi.org/10.1214/aoms/1177704466}{\nolinkurl{doi:10.1214/aoms/1177704466}}.
 
 \bibitem{Gauss1809}
 C.~F. Gauss, \emph{Theoria motus corporum coelestium in sectionibus conicis solem ambientium},
